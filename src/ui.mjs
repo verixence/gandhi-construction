@@ -62,7 +62,7 @@ export function header(path) {
   const mob = NAV.map(([t, h, sub]) => sub ? sub.map(([a, b], i) => `<a class="${i ? "sub" : ""}" href="${b}">${i ? esc(a) : `${esc(t)}<small>${esc(a)}</small>`}</a>`).join("") : `<a href="${h}">${t}</a>`).join("");
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="hdr" id="hdr"><div class="wrap hdr__in">
-<a class="logo" href="/" aria-label="${esc(BIZ.name)} — home">${logo}<span class="logo__txt"><b>GANDHI</b><small>Construction &amp; Centering Works</small></span></a>
+<a class="logo" href="/">${logo}<span class="logo__txt"><b>GANDHI</b><small>Construction &amp; Centering Works</small></span></a>
 <nav class="nav" aria-label="Main">${desk}</nav>
 <div class="hdr__cta"><a class="call-chip" href="tel:${BIZ.tel}" aria-label="Call ${BIZ.phone}">${I.phone}<span>${BIZ.phone}</span></a><a class="btn" href="/quote">Get a Quote</a>
 <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
@@ -78,9 +78,9 @@ export function footer() {
 <div><a class="logo" href="/">${logo}<span class="logo__txt"><b>GANDHI</b><small>Construction &amp; Centering Works</small></span></a>
 <p class="ftr__tag">Four Decades of Legacy.<br><span class="y">A New Generation of Excellence.</span></p>
 <p style="color:var(--steel-2);max-width:42ch">Centering, shuttering, RCC slab and civil construction contracting in ${BIZ.area}.</p></div>
-<div><h4>Company</h4><ul><li><a href="/about">About Us</a></li><li><a href="/legacy">Our Legacy</a></li><li><a href="/projects">Projects</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/testimonials">Testimonials</a></li><li><a href="/careers">Careers</a></li></ul></div>
-<div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}">${esc(s.title)}</a></li>`).join("")}</ul></div>
-<div><h4>Contact</h4><ul><li>${BIZ.person}</li><li><a href="tel:${BIZ.tel}">${BIZ.phone}</a></li><li><a href="${BIZ.wa}" target="_blank" rel="noopener">WhatsApp us</a></li>
+<div><h3 class="fh">Company</h3><ul><li><a href="/about">About Us</a></li><li><a href="/legacy">Our Legacy</a></li><li><a href="/projects">Projects</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/testimonials">Testimonials</a></li><li><a href="/careers">Careers</a></li></ul></div>
+<div><h3 class="fh">Services</h3><ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}">${esc(s.title)}</a></li>`).join("")}</ul></div>
+<div><h3 class="fh">Contact</h3><ul><li>${BIZ.person}</li><li><a href="tel:${BIZ.tel}">${BIZ.phone}</a></li><li><a href="${BIZ.wa}" target="_blank" rel="noopener">WhatsApp us</a></li>
 <li><span data-set="email" data-empty="Email: to be provided">Email: to be provided</span></li><li><span data-set="address" data-empty="Office address: to be provided">Office address: to be provided</span></li><li><span data-set="hours" data-empty="Working hours: to be provided">Working hours: to be provided</span></li></ul></div>
 </div><div class="ftr__bot"><span>© <span data-year>2026</span> ${esc(BIZ.name)}. All rights reserved.</span><span class="credit">Website &amp; Digital Business Support by <a href="https://amersphere.com" target="_blank" rel="noopener" style="text-decoration:underline">Amersphere</a></span><span><a href="/privacy">Privacy Policy</a> · <a href="/partnerships">Builder Partnerships</a> · <a href="/quote">Request a Quotation</a></span></div></div></footer>
 <a class="fab" href="${waLink("Hello Mr. Gandhi, I found your website and would like to discuss a construction requirement.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${I.wa}</a>
