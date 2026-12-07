@@ -82,7 +82,7 @@ export function footer() {
 <div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="/services/${s.slug}">${esc(s.title)}</a></li>`).join("")}</ul></div>
 <div><h4>Contact</h4><ul><li>${BIZ.person}</li><li><a href="tel:${BIZ.tel}">${BIZ.phone}</a></li><li><a href="${BIZ.wa}" target="_blank" rel="noopener">WhatsApp us</a></li>
 <li><span data-set="email" data-empty="Email: to be provided">Email: to be provided</span></li><li><span data-set="address" data-empty="Office address: to be provided">Office address: to be provided</span></li><li><span data-set="hours" data-empty="Working hours: to be provided">Working hours: to be provided</span></li></ul></div>
-</div><div class="ftr__bot"><span>© <span data-year>2026</span> ${esc(BIZ.name)}. All rights reserved.</span><span class="credit">Website &amp; Digital Business Support by Amersphere</span><span><a href="/privacy">Privacy Policy</a> · <a href="/partnerships">Builder Partnerships</a> · <a href="/quote">Request a Quotation</a></span></div></div></footer>
+</div><div class="ftr__bot"><span>© <span data-year>2026</span> ${esc(BIZ.name)}. All rights reserved.</span><span class="credit">Website &amp; Digital Business Support by <a href="https://amersphere.com" target="_blank" rel="noopener" style="text-decoration:underline">Amersphere</a></span><span><a href="/privacy">Privacy Policy</a> · <a href="/partnerships">Builder Partnerships</a> · <a href="/quote">Request a Quotation</a></span></div></div></footer>
 <a class="fab" href="${waLink("Hello Mr. Gandhi, I found your website and would like to discuss a construction requirement.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${I.wa}</a>
 <div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`;
 }
