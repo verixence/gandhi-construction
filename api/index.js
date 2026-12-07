@@ -181,7 +181,7 @@ async function handler(req, res) {
   const m = req.method;
 
   // ---------- public ----------
-  if (r === "site" && m === "GET") return send(res, 200, await publicSite(), { "Cache-Control": "public, max-age=0, s-maxage=20, stale-while-revalidate=60" });
+  if (r === "site" && m === "GET") return send(res, 200, await publicSite(), { "Cache-Control": "public, max-age=0, s-maxage=5, stale-while-revalidate=10" });
   if (r === "media" && m === "GET") {
     const f = (await read("files")).find((x) => x.id === q.id && x.scope === "public");
     if (!f) return send(res, 404, { error: "Not found" });

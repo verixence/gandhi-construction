@@ -86,7 +86,7 @@ ok(pj && pj.photos.length === 1, "project created with uploaded photo");
 const site = await (await ctx.request.get(`${BASE}/api/site?t=${Date.now()}`, { headers: { "Cache-Control": "no-cache" } })).json();
 const pp = site.projects.find((p) => p.slug === pj.slug);
 ok(pp && pp.photos[0] && (await ctx.request.get(BASE + pp.photos[0].url)).status() === 200, "published project + public photo served");
-await pg.waitForTimeout(22000); const vp = await b.newPage(); await vp.goto(`${BASE}/project?p=${pj.slug}`, { waitUntil: "load" }); await vp.waitForTimeout(2500);
+await pg.waitForTimeout(16000); const vp = await b.newPage(); await vp.goto(`${BASE}/project?p=${pj.slug}`, { waitUntil: "load" }); await vp.waitForTimeout(2500);
 ok((await vp.textContent("h1")).includes("QA Test Project"), "project page renders"); await vp.close();
 // testimonial guard
 ok((await A("admin/testimonials", { method: "POST", body: JSON.stringify({ quote: "QA", author: TAG, approved: true }) })).s === 400, "testimonial cannot publish without permission");
