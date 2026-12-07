@@ -77,9 +77,12 @@ function reveals(scope = document) {
 }
 reveals();
 if (MOTION) {
+  const heroIn = () => {
   const h1 = $$(".hero h1 .ln>span");
   if (h1.length) gsap.from(h1, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.12, delay: 0.15 });
   gsap.fromTo(".hero .eyebrow, .hero__sub, .hero__ctas > *", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.06, delay: 0.45, clearProps: "transform,opacity" });
+  };
+  if (html.classList.contains("fl")) heroIn(); else new MutationObserver((m, o) => { if (html.classList.contains("fl")) { o.disconnect(); heroIn(); } }).observe(html, { attributes: true, attributeFilter: ["class"] });
   $$("[data-parallax]").forEach((n) => gsap.fromTo(n, { y: 50 }, { y: -50, ease: "none", scrollTrigger: { trigger: n, scrub: true } }));
   $$(".pic img").forEach((img) => gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: "none", scrollTrigger: { trigger: img.closest(".pic"), scrub: true } }));
   if (matchMedia("(pointer:fine)").matches) $$("[data-tilt]").forEach((c) => {

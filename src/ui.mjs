@@ -107,7 +107,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=__V__">
-<script>(function(d){var h=d.documentElement,n=navigator,c=n.connection||{},rm=matchMedia("(prefers-reduced-motion: reduce)").matches;h.classList.add("js");if(rm)h.classList.add("rm");if(c.saveData||/(^|-)2g/.test(c.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||/[?&]lite=1/.test(location.search))h.classList.add("lite");try{if(sessionStorage.getItem("gc-tx")){h.classList.add("tx-in")}}catch(e){}})(document)</script>
+<script>(function(d){var h=d.documentElement,n=navigator,c=n.connection||{},rm=matchMedia("(prefers-reduced-motion: reduce)").matches;h.classList.add("js");if(rm)h.classList.add("rm");if(c.saveData||/(^|-)2g/.test(c.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||/[?&]lite=1/.test(location.search))h.classList.add("lite");try{if(sessionStorage.getItem("gc-tx")){h.classList.add("tx-in")}}catch(e){}var ok=function(){h.classList.add("fl")};try{Promise.race([d.fonts.load("800 1em Archivo"),new Promise(function(r){setTimeout(r,900)})]).then(ok,ok)}catch(e){ok()}})(document)</script>
 ${ld}</head><body data-page="${esc(path)}">${header(path)}<main id="main">${body}</main>${footer()}
 <script type="module" src="/assets/js/site.js?v=__V__"></script></body></html>`;
 }
