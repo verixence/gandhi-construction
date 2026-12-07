@@ -20,11 +20,12 @@ const waNum = (n) => { let d = String(n || "").replace(/\D/g, ""); if (d.length 
 
 async function boot() {
   const me = await api("auth/me").catch(() => ({}));
-  if (!me.admin) return login();
+  if (!me.admin) return;
   await load(); render();
 }
 function login() {
-  $("#loginForm").addEventListener("submit", async (e) => {
+  const lf = $("#loginForm"); if (!lf) return;
+  lf.addEventListener("submit", async (e) => {
     e.preventDefault();
     try { await api("auth/login", { method: "POST", body: { pin: $("#pin").value } }); await load(); render(); } catch (err) { $("#loginErr").textContent = err.message; }
   });
@@ -209,4 +210,5 @@ function settings(v) {
     try { await api("admin/settings", { method: "PUT", body }); await load(); toast("Settings saved"); } catch (err) { toast(err.message); }
   };
 }
+login();
 boot();
