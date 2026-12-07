@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+const BASE = process.env.BASE || "https://gandhi-construction.vercel.app";
+const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+let pass = 0, fail = 0; const ok = (c, m) => { c ? pass++ : fail++; console.log(c ? "ok  " : "FAIL", m); };
+let p = await b.newPage(); await p.goto(BASE + "/?lite=1", { waitUntil: "load" }); await p.waitForTimeout(2500);
+ok(await p.evaluate(() => document.documentElement.classList.contains("no3d") && !document.querySelector("#hero3d canvas") && getComputedStyle(document.querySelector(".hero__fallback")).display === "block"), "lite mode: no WebGL, SVG fallback shown");
+const c2 = await b.newContext({ reducedMotion: "reduce" }); p = await c2.newPage(); await p.goto(BASE + "/", { waitUntil: "load" }); await p.waitForTimeout(3000);
+ok(await p.evaluate(() => document.documentElement.classList.contains("rm") && !!document.querySelector("#hero3d canvas") && !document.documentElement.classList.contains("lenis")), "reduced motion: static assembled scene, no smooth scroll");
+p = await b.newPage(); await p.goto(BASE + "/", { waitUntil: "load" }); await p.waitForTimeout(3000);
+ok(await p.evaluate(async () => { const c = document.querySelector("#hero3d canvas"); const gl = c.getContext("webgl2") || c.getContext("webgl"); gl.getExtension("WEBGL_lose_context").loseContext(); await new Promise((r) => setTimeout(r, 500)); return document.documentElement.classList.contains("no3d"); }), "context loss: falls back to SVG");
+const c3 = await b.newContext({ javaScriptEnabled: true }); p = await c3.newPage(); await p.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); await p.goto(BASE + "/", { waitUntil: "load" }); await p.waitForTimeout(2000);
+ok(await p.evaluate(() => document.documentElement.classList.contains("no3d")), "WebGL unavailable: SVG fallback");
+const r = await (await b.newContext()).request.get(BASE + "/admin"); ok(/noindex/.test(r.headers()["x-robots-tag"] || ""), "admin X-Robots-Tag noindex");
+const sm = await (await b.newContext()).request.get(BASE + "/sitemap.xml"); ok(sm.status() === 200 && !(await sm.text()).includes("/admin"), "sitemap ok, no admin");
+await b.close(); console.log(`fallbacks: ${pass} passed, ${fail} failed`);
