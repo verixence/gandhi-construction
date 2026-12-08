@@ -57,7 +57,7 @@ export function buildPages() {
 <p class="lead" data-r>${esc(BIZ.name)} represents a second-generation family business built on approximately four decades of experience in construction contracting.</p>
 <p data-r style="color:var(--steel-2)">${esc(BIZ.person)} pursued his education at IIT before choosing to continue his father's established construction business — bringing technical understanding to practical on-site experience, with modern construction management, professional communication and systematic project execution.</p>
 <div class="btn-row" data-r><a class="btn" href="/legacy">Read our legacy ${I.arrow}</a><a class="btn btn--ghost" href="/about">About us</a></div></div>
-<div data-r data-parallax>${placeholder("Photo: Mr. Gandhi with his father", "Genuine family photograph — to be provided")}</div></div></section>
+<div data-r data-parallax>${placeholder("Photo: Mr. Gandhi", "Genuine photograph — to be provided")}</div></div></section>
 <section class="sec sec--ink grid-bg" aria-labelledby="num-h"><div class="wrap"><div class="sec-head"><p class="eyebrow" data-r>Our experience in numbers</p><h2 id="num-h" data-r>Four decades on site</h2></div>${statsBlock()}</div></section>
 <section class="sec" aria-labelledby="svc-h"><div class="wrap"><div class="sec-head"><p class="eyebrow" data-r>Our services</p><h2 id="svc-h" data-r>From props to poured slab</h2><p class="lead" data-r>Six service lines covering formwork, slab casting, civil construction, workforce and contracting support.</p></div>${svcCards()}</div></section>
 ${processBlock()}
@@ -94,7 +94,7 @@ ${whyBlock()}${industries(false)}` })]);
 <div class="tl__i" data-r><b>Technical education</b><h3>From IIT to the site</h3><p>${esc(BIZ.person)} pursued his education at IIT before choosing to continue his father's business.</p></div>
 <div class="tl__i" data-r><b>Today</b><h3>Second-generation leadership</h3><p>Carrying the legacy forward with modern construction management, professional communication, quality workmanship and systematic project execution.</p></div>
 <div class="tl__i" data-r><b>Ahead</b><h3>Long-term partnerships</h3><p>Building long-term relationships with builders, developers, engineers and property owners.</p></div></div>
-<div style="display:grid;gap:16px"><div data-r>${placeholder("Photo: The founder — Mr. Gandhi's father", "Genuine family photograph — to be provided")}</div><div data-r>${placeholder("Archive photos of early projects", "To be provided", true)}</div></div></div></section>
+<div style="display:grid;gap:16px"><div data-r>${placeholder("Photo: Mr. Gandhi", "Genuine photograph — to be provided")}</div><div data-r>${placeholder("Archive photos of early projects", "To be provided", true)}</div></div></div></section>
 <section class="sec sec--ink grid-bg"><div class="wrap">${statsBlock()}</div></section>` })]);
 
   // ---------- SERVICES ----------
@@ -130,7 +130,7 @@ ${whyBlock()}${industries(false)}` })]);
   P.push(["gallery.html", page({ path: "/gallery", title: "Gallery — Centering, Shuttering & Slab Work | Gandhi Construction & Centering Works",
     desc: "Site photographs of centering, shuttering, slab and structural work. Genuine project photographs are being added.",
     body: phero("Gallery", "On <span class='y'>site</span>", "Genuine project photographs will appear first here as they are uploaded. Until then, representative images show the type of work we do.", [["Gallery"]]) +
-    `<section class="sec"><div class="wrap"><div data-gallery><div class="gal" data-list></div><div class="empty" data-empty hidden><b>Genuine site photographs coming soon</b><p>Photographs of ${esc(BIZ.person)}, his father, the workforce and actual projects will be published here once provided.</p></div></div></div></section>
+    `<section class="sec"><div class="wrap"><div data-gallery><div class="gal" data-list></div><div class="empty" data-empty hidden><b>Genuine site photographs coming soon</b><p>Photographs of ${esc(BIZ.person)}, the workforce and actual projects will be published here once provided.</p></div></div></div></section>
 <section class="sec sec--ink"><div class="wrap"><div class="sec-head"><p class="eyebrow">Representative images</p><h2>The kind of work we do</h2><p class="lead">Openly licensed photographs from Wikimedia Commons, used for illustration only. They are not Gandhi Construction projects. See credits on the privacy page.</p></div>
 <div class="gal">${["slab-formwork", "rebar-mesh", "rcc-frame", "wall-formwork", "foundation-forms", "rebar-formwork", "red-wall-forms", "shoring-props", "highrise-site"].map((s) => `<figure data-lb>${pic(s, { sizes: "(max-width:700px) 100vw, 33vw" })}</figure>`).join("")}</div></div></section>` })]);
 

@@ -18,7 +18,7 @@ These openly licensed photos from Wikimedia Commons are resized/cropped to AVIF/
 CC BY-SA images: the resized derivatives are shared under the same licence.
 
 ## Labelled placeholders (no imagery)
-Photos of Mr. Gandhi, his father, the workforce and actual projects are shown as striped, clearly labelled "to be provided" frames. Nothing is AI-generated or stock-substituted for people.
+Photos of Mr. Gandhi, the workforce and actual projects are shown as striped, clearly labelled "to be provided" frames. Nothing is AI-generated or stock-substituted for people.
 
 ## Original work
 - 3D slab-formwork hero scene (three.js, procedural geometry) and isometric SVG drawings — original to this site.
